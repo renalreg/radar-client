@@ -1,0 +1,29 @@
+<div ng-if="user.isAdmin" class="patient-withdraw">
+  <h3 class="page-header">
+    Patient status:
+    <span ng-if="getCurrentSystemPatients().length" class="text-success">Current</span>
+    <span ng-if="!getCurrentSystemPatients().length" class="text-muted">Withdrawn</span>
+  </h3>
+
+  <div ng-if="getCurrentSystemPatients().length">
+    <button ng-click="withdraw()" ng-disabled="saving" type="button" class="btn btn-sm btn-default">
+      {{ saving ? 'Withdrawing…' : 'Withdraw' }}
+    </button>
+    <p class="help-block">
+      Withdrawing marks this patient as not current. They will be removed from the current patients list.
+    </p>
+  </div>
+
+  <div ng-if="!getCurrentSystemPatients().length && (saving || getLastEndedSystemPatients().length)">
+    <button ng-click="reactivate()" ng-disabled="saving" type="button" class="btn btn-sm btn-default">
+      {{ saving ? 'Reactivating…' : 'Reactivate' }}
+    </button>
+    <p class="help-block">
+      Reactivating marks this patient as current. They will be added back to the current patients list.
+    </p>
+  </div>
+
+  <p ng-if="error" class="text-danger">
+    Something went wrong and the change wasn't saved. Please try again
+  </p>
+</div>
