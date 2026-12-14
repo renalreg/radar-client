@@ -1,4 +1,4 @@
-FROM node:20-bookworm AS dev
+FROM node:22-bookworm AS dev
 
 WORKDIR /app
 
