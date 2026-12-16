@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.1.0](https://github.com/renalreg/radar-client/compare/v3.0.5...v3.1.0) (2026-12-16)
+
+
+### Features
+
+* **RD-28:** add withdraw / reactivate button on consents page ([#85](https://github.com/renalreg/radar-client/issues/85)) ([84cb492](https://github.com/renalreg/radar-client/commit/84cb4928953276fe821184eb0aca4597a7f82ce4))
+
 ## [3.0.5](https://github.com/renalreg/radar-client/compare/v3.0.4...v3.0.5) (2026-11-16)
 
 
