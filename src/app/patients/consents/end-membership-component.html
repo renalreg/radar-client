@@ -1,0 +1,30 @@
+<div ng-if="user.isAdmin" class="patient-end-membership">
+  <h3 class="page-header">
+    Membership Status
+  </h3>
+
+  <div ng-if="getCurrentSystemPatients().length">
+    <button ng-click="endMembership()" ng-disabled="saving" type="button" class="btn btn-sm btn-default">
+      {{ saving ? 'Ending…' : 'End Membership' }}
+    </button>
+    <p class="help-block">
+      Ending marks this patient's membership as not current. The patient will be removed from the current patients list.
+    </p>
+  </div>
+
+  <div ng-if="!getCurrentSystemPatients().length && (saving || getLastEndedSystemPatients().length)">
+    <p ng-if="getEndedDate()">
+      Ended on {{ getEndedDate() | dateFormat }}.
+    </p>
+    <button ng-click="reactivate()" ng-disabled="saving" type="button" class="btn btn-sm btn-default">
+      {{ saving ? 'Reactivating…' : 'Reactivate' }}
+    </button>
+    <p class="help-block">
+      Reactivating marks this patient's membership as current. The patient will be added back to the current patients list.
+    </p>
+  </div>
+
+  <p ng-if="error" class="text-danger">
+    Something went wrong and the change wasn't saved. Please try again.
+  </p>
+</div>

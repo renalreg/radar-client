@@ -6,7 +6,7 @@ import {
   patientConsentsComponent
 } from './consents-component.directive';
 import patientConsentModelFactory from './consent-model';
-import patientWithdrawComponent from './withdraw-component.directive';
+import patientEndMembershipComponent from './end-membership-component.directive';
 
 import templateUrl from './consents.html';
 
@@ -26,6 +26,7 @@ export default angular.module('radar.patients.consents', [])
   .factory('PatientConsentPermission', patientConsentPermissionFactory)
   .factory('PatientConsentsController', patientConsentsControllerFactory)
   .directive('patientConsentsComponent', patientConsentsComponent)
-  .directive('patientWithdrawComponent', patientWithdrawComponent)
+  .directive('patientEndMembershipComponent', patientEndMembershipComponent)
   .factory('PatientConsentModel', patientConsentModelFactory)
   .name;
+
