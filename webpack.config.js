@@ -98,7 +98,7 @@ module.exports = {
       },
 
       {
-        test: /\.(woff2?|ttf|eot|svg|png|jpg|jpeg|gif)$/i,
+        test: /\.(woff2?|ttf|eot|svg|png|jpg|jpeg|gif|ico)$/i,
         type: 'asset/resource',
         generator: {
           filename: 'assets/[name].[contenthash][ext]'
