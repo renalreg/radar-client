@@ -5,6 +5,7 @@ import templateUrl from './home.html';
 // them via the asset/resource rule; html-loader can't process runtime src values.
 import ukLogo from '../../radar.png';
 import intlLogo from '../../radar-international.png';
+import intlFavicon from '../../favicon-international.ico';
 
 const ENVIRONMENTS = ['local', 'staging', 'demo', 'international'];
 
@@ -50,6 +51,18 @@ function radarLogo(Environment) {
 
 radarLogo.$inject = ['Environment'];
 
+function setFavicon($document, Environment) {
+  if (!Environment.isInternational) {
+    return;
+  }
+  const link = $document[0].querySelector('link[rel~="icon"]');
+  if (link) {
+    link.href = intlFavicon;
+  }
+}
+
+setFavicon.$inject = ['$document', 'Environment'];
+
 function config($stateProvider) {
   $stateProvider.state('index', {
     url: '/',
@@ -81,5 +94,6 @@ export default angular
   .config(config)
   .factory('Environment', EnvironmentFactory)
   .directive('radarLogo', radarLogo)
+  .run(setFavicon)
   .controller('HomeController', HomeController)
   .name;
