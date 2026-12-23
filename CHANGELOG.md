@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.2.0](https://github.com/renalreg/radar-client/compare/v3.1.0...v3.2.0) (2026-12-23)
+
+
+### Features
+
+* **RD-28:** show membership end date and remove "withdraw" wording ([#88](https://github.com/renalreg/radar-client/issues/88)) ([d76cd56](https://github.com/renalreg/radar-client/commit/d76cd565bbb0fa80e96028aec30ec033a8060cb1))
+
 ## [3.1.0](https://github.com/renalreg/radar-client/compare/v3.0.5...v3.1.0) (2026-12-16)
 
 
